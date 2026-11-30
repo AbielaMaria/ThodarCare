@@ -1,0 +1,32 @@
+services:
+  thodarcare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+
+    container_name: thodarcare-app
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./certs:/certs:ro
+
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - APP_URL=${APP_URL:-http://localhost:3000}
+      - SSL_KEYFILE=/certs/thodarcare-key.pem
+      - SSL_CERTFILE=/certs/thodarcare-cert.pem
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - GEMINI_STT_MODEL=${GEMINI_STT_MODEL:-gemini-3.5-transcribe}
+      - GEMINI_REASONING_MODEL=${GEMINI_REASONING_MODEL:-gemini-4-hydrogen}
+      - GEMINI_TTS_MODEL=${GEMINI_TTS_MODEL:-gemini-3.8-flash-lite-tts}
+      - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saaras:v2.5}
+      - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v2}
+
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+{
+  "name": "ThodarCare",
+  "description": "Voice-First Healthcare Referral Continuity Platform connecting Primary Health Centres, patients, ASHA/ANM workers, and specialty hospitals.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
