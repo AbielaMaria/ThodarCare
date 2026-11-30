@@ -111,4 +111,15 @@ The application is accessible on port `3000`.
 **Repository:** https://github.com/AbielaMaria/ThodarCare
 
 **Objective:** Improve healthcare referral coordination and continuity of care through multilingual voice-first technology.
+### Demo Mode
+
+ThodarCare supports a Demo Mode that allows users to explore the application's interface and healthcare coordination workflows without configuring paid AI API credentials.
+
+In Demo Mode:
+- Voice input uses the browser's built-in SpeechRecognition API where supported.
+- Voice responses use the browser's speechSynthesis API.
+- Simulated local rules generate demonstration responses and workflow outputs.
+- All simulated content is explicitly labelled as Demo Mode output.
+
+**Note:** Demo Mode is intended for demonstration and evaluation purposes. It does not provide actual AI-powered clinical analysis or real healthcare service integration. Configure the required API credentials to enable supported AI-powered features.
 
